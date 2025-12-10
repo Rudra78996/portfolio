@@ -46,8 +46,8 @@ const projectsData = [
     title: "ChatHub",
     description:
       "ChatHub is a platform where strangers can connect with each other via video and chat.",
-    link: "https://github.com/Rudra78996/ChatHub",
-    code: "https://chat-hub-one.vercel.app/",
+    code: "https://github.com/Rudra78996/ChatHub",
+    link: "https://chat-hub-one.vercel.app/",
     previewImage: "/videos/chathub.png",
     technologies: [
       "Web RTC",
