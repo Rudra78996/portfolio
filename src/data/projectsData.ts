@@ -1,0 +1,122 @@
+import type { ComponentType } from "react";
+import { Network, Search } from "lucide-react";
+import {
+  SiNextdotjs,
+  SiTypescript,
+  SiReact,
+  SiThreedotjs,
+  SiPrisma,
+  SiCloudflare,
+  SiLangchain,
+  SiNodedotjs,
+  SiFramer,
+  SiTailwindcss,
+  SiBun,
+  SiEslint,
+  SiRadixui,
+  SiChartdotjs,
+  SiGithub,
+  SiFastapi,
+  SiRedis,
+  SiCelery,
+  SiTldraw,
+  SiCss,
+  SiPython,
+  SiAnthropic,
+  SiClaude,
+  SiGooglegemini,
+  SiMeta,
+} from "react-icons/si";
+
+export type TechIcon = ComponentType<{ className?: string }>;
+export type TechKey =
+  | "next" | "ts" | "react" | "three" | "prisma" | "cloud" | "langchain" | "langgraph" | "rag"
+  | "node" | "motion" | "tailwind" | "bun" | "eslint" | "radixui" | "charts" | "github" | "fastapi"
+  | "redis" | "celery" | "tldraw" | "css3" | "python" | "anthropic" | "claude" | "gemini" | "llama";
+
+export type TechItem = TechKey | { label: string; tooltip?: string; };
+
+export interface Project {
+  slug: string;
+  title: string;
+  imageTitle: string;
+  src: string;
+  lightModeSrc?: string;
+  video: string;
+  description: string;
+  tech: TechItem[];
+  github: string;
+  live: string;
+  starsText?: string;
+  backgroundImage?: string;
+  hasPin: boolean;
+}
+
+export const iconMap: Record<TechKey, TechIcon> = {
+  next: SiNextdotjs, ts: SiTypescript, react: SiReact, three: SiThreedotjs, prisma: SiPrisma,
+  cloud: SiCloudflare, langchain: SiLangchain, langgraph: Network, rag: Search, node: SiNodedotjs,
+  motion: SiFramer, tailwind: SiTailwindcss, bun: SiBun, eslint: SiEslint, radixui: SiRadixui,
+  charts: SiChartdotjs, github: SiGithub, fastapi: SiFastapi, redis: SiRedis, celery: SiCelery,
+  tldraw: SiTldraw, css3: SiCss, python: SiPython, anthropic: SiAnthropic, claude: SiClaude,
+  gemini: SiGooglegemini, llama: SiMeta,
+};
+
+export const techNames: Record<TechKey, string> = {
+  next: "Next.js", ts: "TypeScript", react: "React", three: "Three.js", prisma: "Prisma",
+  cloud: "Cloudflare", langchain: "LangChain", langgraph: "LangGraph", rag: "RAG",
+  node: "Node.js", motion: "Framer Motion", tailwind: "Tailwind CSS", bun: "Bun", eslint: "ESLint",
+  radixui: "Radix UI", charts: "Charts", github: "GitHub API", fastapi: "FastAPI", redis: "Redis",
+  celery: "Celery", tldraw: "tldraw", css3: "CSS3", python: "Python", anthropic: "Anthropic",
+  claude: "Claude", gemini: "Gemini", llama: "LLaMA",
+};
+
+export const projectsData: Project[] = [
+  {
+    slug: "mcpx",
+    title: "mcpX",
+    imageTitle: "mcpX Demo",
+    src: "/videos/image.png",
+    video: "https://www.mcpx.tech/demo-2.mp4",
+    description: "Control the web with AI-powered automation. mcpX provides a seamless bridge between AI applications and your browser through the Model Context Protocol.",
+    tech: ["ts", "next", "react", "tailwind", { label: "Playwright" }],
+    github: "https://github.com/Rudra78996/mcpX",
+    live: "https://www.mcpx.tech/",
+    hasPin: true,
+  },
+  {
+    slug: "manimai",
+    title: "ManimAI",
+    imageTitle: "ManimAI Interface",
+    src: "/videos/image.png",
+    video: "https://manim-ai-xi.vercel.app/assets/demo-1-CcWhytm0.mp4",
+    description: "ManimAI is an AI-powered platform for generating math concept animations automatically, providing an interactive way to understand complex mathematical ideas.",
+    tech: ["python", "node", "react", "redis", { label: "Docker" }, { label: "Manim" }],
+    github: "https://github.com/Rudra78996/ManimAI",
+    live: "https://manim-ai-xi.vercel.app/",
+    hasPin: true,
+  },
+  {
+    slug: "tempmail",
+    title: "tempmail",
+    imageTitle: "tempmail Screenshot",
+    src: "/videos/740shots_so.png",
+    video: "",
+    description: "tempmails.today is a free, anonymous, and disposable email address generator built to protect your real inbox from Spam & ads",
+    tech: ["node", "react", { label: "SMTP" }, { label: "WebSocket" }],
+    github: "https://github.com/Rudra78996/tempmail",
+    live: "https://www.tempmails.today/",
+    hasPin: true,
+  },
+  {
+    slug: "chathub",
+    title: "ChatHub",
+    imageTitle: "ChatHub Screenshot",
+    src: "/videos/chathub.png",
+    video: "",
+    description: "ChatHub is a platform where strangers can connect with each other via video and chat.",
+    tech: ["react", "node", "tailwind", { label: "WebRTC" }, { label: "WebSocket" }, { label: "MongoDB" }],
+    github: "https://github.com/Rudra78996/ChatHub",
+    live: "https://chat-hub-one.vercel.app/",
+    hasPin: true,
+  },
+];
