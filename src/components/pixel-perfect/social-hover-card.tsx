@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 
-const darkBannerImage = "/ChatGPT%20Image%20May%2022%2C%202026%2C%2012_49_39%20AM.jpg";
+const bannerImage = "/banner.png";
 
 interface SocialProfile {
   name: string;
@@ -25,7 +25,8 @@ const socialProfiles: Record<string, SocialProfile> = {
   GitHub: {
     name: "Rudra Pratap Singh",
     handle: "Rudra78996",
-    avatar: "/rpx_.png",
+    avatar: "/profile.jpeg",
+    banner: bannerImage,
     bio: "Full-Stack Developer",
     location: "Tamil Nadu, India",
     stats: [],
@@ -33,8 +34,8 @@ const socialProfiles: Record<string, SocialProfile> = {
   Twitter: {
     name: "Rudra",
     handle: "@rudra568433",
-    avatar: "/rpx_.png",
-    banner: darkBannerImage,
+    avatar: "/profile.jpeg",
+    banner: bannerImage,
     bio: "Full-Stack Developer",
     location: "Tamil Nadu, India",
     stats: [],
@@ -42,8 +43,8 @@ const socialProfiles: Record<string, SocialProfile> = {
   LinkedIn: {
     name: "Rudra Pratap Singh",
     handle: "in/rudrapratapsingh03",
-    avatar: "/rpx_.png",
-    banner: darkBannerImage,
+    avatar: "/profile.jpeg",
+    banner: bannerImage,
     bio: "BTech student at IIIT Tiruchirappalli",
     location: "Tamil Nadu, India",
     stats: [],
@@ -113,7 +114,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             decoding="async"
                             quality={75}
                             sizes="48px"
-                            className="w-full h-full object-cover grayscale opacity-90 contrast-100 mix-blend-multiply dark:mix-blend-normal"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         {/* Discord active green dot indicator */}
@@ -239,7 +240,7 @@ export default function SocialHoverCard({ socialName, children }: SocialHoverCar
                             decoding="async"
                             quality={75}
                             sizes="56px"
-                            className="w-full h-full object-cover grayscale opacity-90 contrast-100 mix-blend-multiply dark:mix-blend-normal"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                       </div>

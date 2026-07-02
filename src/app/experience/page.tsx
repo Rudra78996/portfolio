@@ -1,6 +1,5 @@
 "use client";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { CommandMenu } from "@/components/command-menu";
 import { CurrentTime } from "@/components/CurrentTime";
 import { RightNavbar } from "@/components/RightNavbar";
@@ -77,7 +76,6 @@ export default function AllExperiencePage() {
           {/* Right: Controls */}
           <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1">
             <CommandMenu />
-            <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
           </div>
         </div>
       </div>

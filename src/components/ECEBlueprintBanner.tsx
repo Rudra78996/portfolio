@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
+import Image from "next/image";
 
 export function ECEBlueprintBanner() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -162,7 +163,18 @@ export function ECEBlueprintBanner() {
 
   return (
     <div className="relative w-full h-full bg-[#f9fafb] dark:bg-[#030303] overflow-hidden select-none">
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
+      <Image
+        src="/banner.png"
+        alt="Intro banner"
+        fill
+        priority
+        sizes="(min-width: 768px) 40vw, 100vw"
+        className="absolute inset-0 h-full w-full object-cover opacity-95 contrast-110 saturate-110 dark:opacity-75 dark:contrast-100 dark:saturate-100"
+      />
+      <div className="absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-black via-black/45 to-transparent pointer-events-none dark:block" />
+      <div className="absolute inset-y-0 right-0 hidden w-20 bg-gradient-to-l from-black via-black/45 to-transparent pointer-events-none dark:block" />
+      <div className="absolute inset-x-0 bottom-0 hidden h-16 bg-gradient-to-t from-black via-black/55 to-transparent pointer-events-none dark:block" />
+      {/* <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" /> */}
     </div>
   );
 }

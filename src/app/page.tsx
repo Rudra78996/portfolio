@@ -1,4 +1,3 @@
-import { ThemeToggle } from "@/components/theme-toggle";
 import { GithubGraph } from "@/components/GithubGraph";
 import { CurrentTime } from "@/components/CurrentTime";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
@@ -85,57 +84,36 @@ export default function Home() {
         <div className="flex w-full items-center justify-between">
 
           <div className="flex items-center gap-4 sm:gap-5">
-            <div className="relative p-[4px] rounded-[4px] border border-black/30 dark:border-white/[0.15] bg-white dark:bg-zinc-950 shrink-0">
-              {/* Corner crosshairs for technical drafting blueprint theme */}
-              <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-zinc-400 dark:border-zinc-500 -translate-x-[2px] -translate-y-[2px]" />
-              <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-zinc-400 dark:border-zinc-500 translate-x-[2px] -translate-y-[2px]" />
-              <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-zinc-400 dark:border-zinc-500 -translate-x-[2px] translate-y-[2px]" />
-              <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-zinc-400 dark:border-zinc-500 translate-x-[2px] translate-y-[2px]" />
-              
-              {/* Label tag */}
-              <div className="absolute -top-3.5 left-1 font-mono text-[7px] text-zinc-400 dark:text-zinc-500 font-bold uppercase tracking-widest bg-white dark:bg-black px-1 leading-none select-none">
-                U1 - PROFILE
-              </div>
-              
-              {/* Profile Image */}
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[2px] overflow-hidden bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50">
+            <div className="relative shrink-0 rounded-[12px] border border-zinc-800 bg-black p-[3px] shadow-[0_0_0_1px_rgba(255,255,255,0.03)]">
+              <div className="relative h-[72px] w-[72px] overflow-hidden rounded-[8px] bg-zinc-950 sm:h-20 sm:w-20">
                 <Image
-                  src="/rpx_.png"
+                  src="/profile.jpeg"
                   alt="Profile"
                   width={240}
                   height={240}
                   quality={100}
                   priority
-                  sizes="(min-width: 640px) 120px, 96px"
-                  className="h-full w-full object-cover"
+                  sizes="(min-width: 640px) 80px, 72px"
+                  className="h-full w-full object-cover object-[center_42%]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col justify-center pt-8">
-              <div className="flex flex-wrap items-center gap-1.5 leading-none">
-                <h1 className="text-[22px] sm:text-[26px] font-extrabold text-zinc-900 dark:text-white tracking-tighter uppercase leading-none">
-                  Rudra
+            <div className="flex flex-col justify-center">
+              <div className="flex flex-col gap-2 leading-none">
+                <h1 className="text-[22px] sm:text-[26px] font-extrabold text-white tracking-tighter uppercase leading-none [text-shadow:-0.8px_0_0_rgba(6,182,212,0.65),0.8px_0_0_rgba(194,65,12,0.55)]">
+                  Rudra Pratap Singh
                 </h1>
-                {/* Subtle ECE circuit marker */}
-                <span className="font-mono text-[9px] bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 px-1 py-0.5 rounded border border-black/5 dark:border-white/5 font-bold tracking-tight select-none">
-                  SYS_INIT
-                </span>
-                {/* Open to Work Badge */}
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] border border-emerald-500/25 bg-emerald-500/5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 select-none">
+                <span className="inline-flex w-fit items-center gap-1 px-1.5 py-0.5 rounded-[4px] border border-emerald-500/25 bg-emerald-500/5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 select-none">
                   <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                   OPEN TO WORK
                 </span>
               </div>
-              <p className="text-[12px] sm:text-[13px] text-zinc-500 dark:text-zinc-400 font-mono font-medium tracking-tight mt-1 leading-none">
-                DEVICE: rudra_pratap_singh
-              </p>
             </div>
           </div>
 
           <div className="flex items-start justify-end gap-2 sm:gap-3 h-20 sm:h-24 py-1">
             <CommandMenu />
-            <ThemeToggle className="dark:text-zinc-400 hover:dark:text-zinc-300" />
           </div>
 
         </div>
@@ -339,10 +317,7 @@ export default function Home() {
           </div>
 
           {/* Grid Container */}
-          <div className="relative pt-6 pb-6 px-4">
-            {/* Center Vertical Line */}
-            <div className="absolute top-0 bottom-6 left-1/2 w-0 border-r border-black/30 dark:border-white/[0.15] pointer-events-none -translate-x-1/2 hidden md:block" style={{ maskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to bottom, black 0, black 1px, transparent 1px, transparent 6px)' }} />
-
+          <div className="relative pb-6">
             <ProjectsGrid />
 
             {/* Bottom Horizontal Line */}
@@ -397,12 +372,12 @@ export default function Home() {
         <div className="mt-12 flex flex-col items-center justify-center relative py-12">
           <div className="max-w-[480px] w-full flex flex-col items-center">
             <h3 className="text-[16px] font-medium text-center leading-relaxed text-zinc-500 dark:text-zinc-400 mb-6 italic">
-              &quot;Build with patience, refine with taste,<br className="hidden md:block" /> and let the work speak clearly.&quot;
+              &quot;वीर भोग्या वसुन्धरा&quot;
             </h3>
 
             <div className="flex items-center gap-3 text-[10px] font-medium tracking-[0.2em] text-zinc-400 dark:text-zinc-600 uppercase">
               <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
-              CRAFT NOTE
+              SANSKRIT SUBHASHITA
               <div className="w-4 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
             </div>
           </div>

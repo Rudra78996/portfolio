@@ -5,22 +5,18 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiGithub } from "react-icons/si";
 import {
-  type TechIcon,
-  type TechKey,
-  type TechItem,
   type Project,
   iconMap,
   techNames,
   projectsData,
 } from "@/data/projectsData";
 
-export const ProjectCard = ({ project }: { project: Project }) => {
+export const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-col w-full h-full rounded-lg border border-black/10 dark:border-white/10 bg-zinc-50/20 dark:bg-zinc-950/20 overflow-hidden transition-all duration-300 hover:border-black/20 dark:hover:border-white/20">
-      {/* Media Player Container (Autoplay Video or Image) */}
-      <div className="relative w-full aspect-video bg-black border-b border-black/10 dark:border-white/10">
+    <article className="flex h-full flex-col gap-4 border-t border-black/10 py-5 transition-colors hover:bg-zinc-950/[0.015] dark:border-white/10 dark:hover:bg-white/[0.02]">
+      <div className="relative aspect-video overflow-hidden rounded-[6px] border border-black/10 bg-black dark:border-white/10">
         {project.video ? (
           <video
             src={project.video}
@@ -28,40 +24,40 @@ export const ProjectCard = ({ project }: { project: Project }) => {
             loop
             muted
             playsInline
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover opacity-90 transition-opacity duration-300 hover:opacity-100"
           />
         ) : (
-          <div className="relative w-full h-full">
-            <Image
-              src={project.src}
-              alt={project.title}
-              fill
-              sizes="(min-width: 768px) 30vw, 90vw"
-              className="object-cover"
-            />
-          </div>
+          <Image
+            src={project.src}
+            alt={project.title}
+            fill
+            sizes="(min-width: 768px) 20vw, 90vw"
+            className="object-cover opacity-90 transition-opacity duration-300 hover:opacity-100"
+          />
         )}
       </div>
 
-      {/* Info Content */}
-      <div className="p-4 flex flex-col flex-grow gap-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-[16px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight leading-none">
-            {project.title}
-          </h3>
-          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-            <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <span className="font-mono text-[10px] font-medium text-zinc-400 dark:text-zinc-600">
+              {String(index + 1).padStart(2, "0")}/
+            </span>
+            <h3 className="mt-1 text-[16px] font-bold leading-none tracking-tight text-zinc-900 dark:text-zinc-100">
+              {project.title}
+            </h3>
+          </div>
+          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 border border-emerald-500/20 bg-emerald-500/5 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="h-1 w-1 bg-emerald-500" />
             Live
           </span>
         </div>
 
-        {/* Description - aligned via min-height for uniform layout */}
-        <p className="text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed pr-2 min-h-[5.5em]">
+        <p className="min-h-[6.25rem] text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
           {project.description}
         </p>
 
-        {/* Tech Badges */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex min-h-10 flex-wrap items-center gap-2.5">
           {project.tech.map((item) => {
             const key = typeof item === "string" ? item : item.label;
             const isIconItem = typeof item === "string";
@@ -78,10 +74,10 @@ export const ProjectCard = ({ project }: { project: Project }) => {
                 {isIconItem ? (
                   (() => {
                     const TechIcon = iconMap[item];
-                    return <TechIcon className="w-4 h-4 text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors cursor-help" />;
+                    return <TechIcon className="h-4 w-4 cursor-help text-zinc-400 transition-colors hover:text-zinc-300 dark:text-zinc-500 dark:hover:text-zinc-300" />;
                   })()
                 ) : (
-                  <span className="px-1.5 py-0.5 rounded border border-black/10 dark:border-white/10 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400 leading-none">
+                  <span className="border border-black/10 px-1.5 py-0.5 text-[9px] font-semibold leading-none text-zinc-500 dark:border-white/10 dark:text-zinc-400">
                     {item.label}
                   </span>
                 )}
@@ -91,9 +87,9 @@ export const ProjectCard = ({ project }: { project: Project }) => {
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 5 }}
-                      className="absolute -top-7 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+                      className="absolute -top-7 left-1/2 z-50 -translate-x-1/2 pointer-events-none"
                     >
-                      <div className="bg-zinc-800 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-[10px] px-2 py-0.5 rounded shadow-xl whitespace-nowrap font-medium">
+                      <div className="whitespace-nowrap bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-900 shadow-xl shadow-black/30">
                         {tooltipText}
                       </div>
                     </motion.div>
@@ -104,44 +100,40 @@ export const ProjectCard = ({ project }: { project: Project }) => {
           })}
         </div>
 
-        {/* Direct Buttons/Links */}
-        <div className="flex items-center gap-2 mt-auto pt-3 border-t border-black/10 dark:border-white/10">
+        <div className="mt-auto flex items-center gap-2 border-t border-white/10 pt-3">
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center px-3 py-1.5 rounded border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50 text-[12px] font-semibold transition-all"
+            className="inline-flex items-center justify-center border border-white/10 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
           >
-            <SiGithub className="w-3.5 h-3.5 mr-1.5" />
+            <SiGithub className="mr-1.5 h-3.5 w-3.5" />
             Code
           </a>
           <a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 text-[12px] font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all ml-auto"
+            className="ml-auto inline-flex items-center gap-1.5 bg-zinc-100 px-3 py-1.5 text-[12px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200"
           >
             View Live
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 export function ProjectsGrid() {
   return (
-    <div className="flex flex-col relative z-10 w-full">
-      {/* Grid container with uniform card sizing */}
-      <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 pb-2">
-        {projectsData.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
-      </div>
+    <div className="grid w-full grid-cols-1 gap-x-6 md:grid-cols-2">
+      {projectsData.map((project, index) => (
+        <ProjectCard key={project.title} project={project} index={index} />
+      ))}
     </div>
   );
 }

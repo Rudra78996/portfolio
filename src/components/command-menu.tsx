@@ -1,13 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { useTheme } from "next-themes"
 import {
     LayoutDashboard,
     FileText,
-    Moon,
-    Sun,
-    Laptop,
     Code,
     ArrowUp,
     ArrowDown,
@@ -31,12 +27,6 @@ import {
 
 export function CommandMenu() {
     const [open, setOpen] = React.useState(false)
-    const { setTheme } = useTheme()
-
-    const openExternal = React.useCallback((url: string) => {
-        const opened = window.open(url, "_blank", "noopener,noreferrer")
-        if (!opened) window.location.assign(url)
-    }, [])
 
     React.useEffect(() => {
         const down = (e: KeyboardEvent) => {
@@ -97,17 +87,6 @@ export function CommandMenu() {
                     runCommand(() => navigator.clipboard.writeText(window.location.href))
                 }
 
-                // Theme
-                else if (key === 't') {
-                    e.preventDefault()
-                    runCommand(() => setTheme("light"))
-                } else if (key === 'd') {
-                    e.preventDefault()
-                    runCommand(() => setTheme("dark"))
-                } else if (key === 'y') {
-                    e.preventDefault()
-                    runCommand(() => setTheme("system"))
-                }
             } else if (isTypingField) {
                 // Allow normal typing when no shortcut is being used
                 return
@@ -116,7 +95,7 @@ export function CommandMenu() {
 
         document.addEventListener("keydown", down)
         return () => document.removeEventListener("keydown", down)
-    }, [open, openExternal, runCommand, setTheme])
+    }, [open, runCommand])
 
     return (
         <>
@@ -190,25 +169,6 @@ export function CommandMenu() {
                         </CommandItem>
                     </CommandGroup>
 
-                    <CommandSeparator className="my-2" />
-
-                    <CommandGroup heading="Theme">
-                        <CommandItem onSelect={() => runCommand(() => setTheme("light"))} className="rounded-lg py-3 cursor-pointer">
-                            <Sun className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Light Mode</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + T</CommandShortcut>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => setTheme("dark"))} className="rounded-lg py-3 cursor-pointer">
-                            <Moon className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>Dark Mode</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + D</CommandShortcut>
-                        </CommandItem>
-                        <CommandItem onSelect={() => runCommand(() => setTheme("system"))} className="rounded-lg py-3 cursor-pointer">
-                            <Laptop className="mr-2 h-4 w-4 text-zinc-500" />
-                            <span>System</span>
-                            <CommandShortcut className="font-mono text-[10px] bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">shift + Y</CommandShortcut>
-                        </CommandItem>
-                    </CommandGroup>
                 </CommandList>
 
                 {/* Footer */}

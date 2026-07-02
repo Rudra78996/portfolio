@@ -75,30 +75,40 @@ export function CompetitiveProgramming() {
       </div>
 
       {/* Highlights List */}
-      <div className="flex flex-col gap-3.5 p-4 rounded-lg border border-black/10 dark:border-white/10 bg-zinc-50/20 dark:bg-zinc-950/20">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
+      <div className="relative flex flex-col">
+        <div
+          className="absolute left-[-100vw] right-[-100vw] top-0 h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
+          style={{
+            maskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
+            WebkitMaskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
+          }}
+        />
+        <div className="absolute top-0 -left-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+        <div className="absolute top-0 -right-4 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
+
+        <div className="flex items-center gap-2 py-3">
+          <span className="w-1.5 h-1.5 bg-emerald-400 animate-pulse" />
           <span className="text-[10px] font-bold tracking-[0.15em] text-zinc-400 dark:text-zinc-600 uppercase font-mono">
             Key Contests & Achievements
           </span>
         </div>
 
-        <ul className="flex flex-col gap-2.5 text-[13px] text-zinc-600 dark:text-zinc-300 leading-relaxed pl-1.5">
-          <li className="flex gap-2 items-start">
-            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono mt-0.5">01/</span>
-            <span>
+        <ul className="flex flex-col text-[13px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          <li className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-black/10 py-3 dark:border-white/10">
+            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono">01/</span>
+            <span className="min-w-0">
               <strong>ACM-ICPC Regionals 2025</strong> — Qualified and competed as a regional finalist.
             </span>
           </li>
-          <li className="flex gap-2 items-start">
-            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono mt-0.5">02/</span>
-            <span>
+          <li className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-black/10 py-3 dark:border-white/10">
+            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono">02/</span>
+            <span className="min-w-0">
               <strong>LeetCode Guardian</strong> (Max Rating: <strong>2160</strong>) — Ranked in the top 1.5% globally with over <strong>1,200</strong> problems solved.
             </span>
           </li>
-          <li className="flex gap-2 items-start">
-            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono mt-0.5">03/</span>
-            <span>
+          <li className="grid grid-cols-[2.5rem_1fr] gap-3 border-t border-b border-black/10 py-3 dark:border-white/10">
+            <span className="text-zinc-400 dark:text-zinc-600 select-none font-mono">03/</span>
+            <span className="min-w-0">
               <strong>Codeforces Specialist</strong> (Max Rating: <strong>1450+</strong>) — Active competitor in weekly virtual and live rounds.
             </span>
           </li>

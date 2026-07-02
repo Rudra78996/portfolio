@@ -30,6 +30,7 @@ export function GithubGraph() {
   const [weeks, setWeeks] = useState<ContributionWeek[]>([]);
   const [months, setMonths] = useState<ContributionMonth[]>([]);
   const [totalContributions, setTotalContributions] = useState(0);
+  const [repositoryCount, setRepositoryCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
@@ -62,6 +63,7 @@ export function GithubGraph() {
           setWeeks(parsed.weeks);
           setMonths(parsed.months || []);
           setTotalContributions(parsed.totalContributions);
+          setRepositoryCount(parsed.repositoryCount || 0);
           setLoading(false);
         } catch {
           setLoading(true);
@@ -71,6 +73,9 @@ export function GithubGraph() {
       const query = `
         query {
           user(login: "Rudra78996") {
+            repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+              totalCount
+            }
             contributionsCollection {
               contributionCalendar {
                 totalContributions
@@ -99,17 +104,21 @@ export function GithubGraph() {
         });
 
         const data = await response.json();
-        const calendar = data?.data?.user?.contributionsCollection?.contributionCalendar;
+        const user = data?.data?.user;
+        const calendar = user?.contributionsCollection?.contributionCalendar;
+        const repos = user?.repositories?.totalCount;
         
         if (calendar) {
           setWeeks(calendar.weeks);
           setMonths(calendar.months);
           setTotalContributions(calendar.totalContributions);
+          setRepositoryCount(repos || 0);
           if (typeof window !== "undefined") {
             localStorage.setItem(cacheKey, JSON.stringify({
               weeks: calendar.weeks,
               months: calendar.months,
-              totalContributions: calendar.totalContributions
+              totalContributions: calendar.totalContributions,
+              repositoryCount: repos || 0
             }));
           }
         }
@@ -126,19 +135,19 @@ export function GithubGraph() {
   const contributionLevels = useMemo<ContributionLevel[]>(
     () => [
       {
-        cell: "bg-zinc-100 dark:bg-zinc-800",
+        cell: "bg-zinc-900 dark:bg-zinc-900",
       },
       {
-        cell: "bg-zinc-300 dark:bg-zinc-600",
+        cell: "bg-emerald-900 dark:bg-emerald-900",
       },
       {
-        cell: "bg-zinc-500 dark:bg-zinc-500",
+        cell: "bg-emerald-700 dark:bg-emerald-700",
       },
       {
-        cell: "bg-zinc-700 dark:bg-zinc-300",
+        cell: "bg-emerald-500 dark:bg-emerald-500",
       },
       {
-        cell: "bg-zinc-950 dark:bg-zinc-100",
+        cell: "bg-emerald-300 dark:bg-emerald-300",
       },
     ],
     []
@@ -181,7 +190,7 @@ export function GithubGraph() {
   const graphStatus =
     loading && totalContributions === 0
       ? "Loading GitHub contribution activity"
-      : `${totalContributions} GitHub activities in the last year`;
+      : `${totalContributions} GitHub contributions in the last year`;
   const dashedLineMask = {
     maskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
     WebkitMaskImage: "repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)",
@@ -222,7 +231,7 @@ export function GithubGraph() {
       </div>
 
       <p id="github-activity-summary" className="sr-only">
-        Calendar heatmap showing daily GitHub contribution counts for Rudra78996 over the last year. Scroll horizontally to inspect all weeks.
+        Calendar heatmap showing daily GitHub contribution counts for Rudra78996 over the last year.
       </p>
 
       {/* Graph content — sits directly on the page background */}
@@ -298,12 +307,16 @@ export function GithubGraph() {
         {/* GitHub stats indicators */}
         <div className="grid grid-cols-3 gap-3 w-full mt-4">
           <div className="flex flex-col p-3 rounded-lg border border-black/10 dark:border-white/10 bg-zinc-50/20 dark:bg-zinc-950/20 text-center">
-            <span className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 leading-none">20+</span>
+            <span className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 leading-none">
+              {loading && repositoryCount === 0 ? "..." : repositoryCount}
+            </span>
             <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono uppercase tracking-wider mt-1.5">Repositories</span>
           </div>
           <div className="flex flex-col p-3 rounded-lg border border-black/10 dark:border-white/10 bg-zinc-50/20 dark:bg-zinc-950/20 text-center">
-            <span className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 leading-none">500+</span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono uppercase tracking-wider mt-1.5">Commits / Year</span>
+            <span className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 leading-none">
+              {loading && totalContributions === 0 ? "..." : totalContributions}
+            </span>
+            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono uppercase tracking-wider mt-1.5">Contributions / Year</span>
           </div>
           <div className="flex flex-col p-3 rounded-lg border border-black/10 dark:border-white/10 bg-zinc-50/20 dark:bg-zinc-950/20 text-center">
             <span className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 leading-none">Active</span>
