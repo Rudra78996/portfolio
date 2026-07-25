@@ -1,113 +1,29 @@
-# Portfolio
+# Rudra Pratap Singh
 
-A minimal, fast, and interactive developer portfolio built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **TypeScript**.
+Full Stack Developer | Competitive Programmer | ECE @ IIIT Trichy
 
-It showcases my work, experience, open-source contributions, skills, and writing — with a dark/light theme, smooth motion, and a command palette for quick navigation.
-
----
-
-## Tech Stack
-
-- **Framework:** [Next.js](https://nextjs.org/) 16 (App Router)
-- **Library:** [React](https://react.dev/) 19
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Animation:** [Framer Motion](https://www.framer.com/motion/), [GSAP](https://greensock.com/gsap/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/)
-- **Icons:** [Lucide React](https://lucide.dev/), [React Icons](https://react-icons.github.io/react-icons/)
-- **Deployment:** [Vercel](https://vercel.com/) with Analytics & Speed Insights
+🚀 Building scalable backend systems & AI-powered tools
+🧠 LeetCode Guardian (2160) | 2000+ DSA problems solved
+💻 Backend Engineering, Systems & Developer Tools
 
 ---
 
-## Features
+### About
 
-- Responsive, grid-based layout with blueprint-style micro-details
-- Dark and light mode with system preference detection
-- Command palette (`Cmd/Ctrl + K`) for quick navigation
-- Interactive GitHub contribution graph
-- Project showcase with detail pages
-- Experience timeline
-- Open-source contributions section
-- Skills and technologies grid
-- Blog listing
-- Contact and resume pages
-- Sound-engineered micro-interactions
+- 🎓 B.Tech in Electronics & Communication Engineering, IIIT Tiruchirappalli
+- 💻 Full stack developer, strong focus on backend engineering & systems
+- 🏆 LeetCode Guardian (2160) | Codeforces Specialist
+- 🔭 Currently building AI tools, developer platforms & backend systems
+- 📫 rudra568433@gmail.com
 
 ---
 
-## Getting Started
+### Connect
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) 20 or later
-- npm / yarn / pnpm / bun
-
-### Install dependencies
-
-```bash
-npm install
-```
-
-### Run the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for production
-
-```bash
-npm run build
-```
-
-### Start the production server
-
-```bash
-npm start
-```
-
-### Lint
-
-```bash
-npm run lint
-```
+[LinkedIn](https://linkedin.com/in/rudrapratapsingh03) · [Twitter](https://twitter.com/rudra568433) · [Email](mailto:rudra568433@gmail.com)
 
 ---
 
-## Project Structure
+### Tech Stack
 
-```text
-Portfolio-v2-
-├── src/
-│   ├── app/                 # Next.js App Router pages
-│   ├── components/          # React components & UI primitives
-│   ├── data/                # Projects and blogs data
-│   ├── hooks/               # Custom React hooks
-│   └── lib/                 # Utility functions and sound engine
-├── public/                  # Static assets
-├── next.config.ts           # Next.js configuration
-├── tailwind.config.ts       # Tailwind CSS configuration
-├── tsconfig.json            # TypeScript configuration
-└── package.json
-```
-
----
-
-## Deployment
-
-This site is optimized for deployment on [Vercel](https://vercel.com/). Connect your GitHub repository to Vercel and deploy with zero configuration.
-
-For other platforms, use the static or Node.js output mode configured in `next.config.ts`.
-
----
-
-## Connect
-
-- **GitHub:** [Rudra78996](https://github.com/Rudra78996)
-- **LinkedIn:** [Rudra Pratap Singh](https://www.linkedin.com/in/rudrapratapsingh03/)
-
----
-
-Built with purpose, precision, and a little bit of chaos.
+![](https://skillicons.dev/icons?i=cpp,java,py,ts,js,html,css,react,nextjs,tailwind,nodejs,express,mongodb,postgres,mysql,fastapi,postman,aws,docker,git,github,vercel,linux)
