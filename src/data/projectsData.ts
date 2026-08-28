@@ -93,7 +93,7 @@ export const projectsData: Project[] = [
     title: "mcpX",
     imageTitle: "mcpX Demo",
     src: "/videos/image.png",
-    video: "https://www.mcpx.tech/demo-2.mp4",
+    video: "https://mcpx.rudrx.cloud/demo.mp4",
     description: "Control the web with AI-powered automation. mcpX bridges AI applications and your browser through the Model Context Protocol, enabling agents to inspect pages, execute actions, and complete real workflows with reliable Playwright-backed tooling.",
     tech: ["ts", "next", "react", "tailwind", { label: "Playwright" }],
     github: "https://github.com/Rudra78996/mcpX",
